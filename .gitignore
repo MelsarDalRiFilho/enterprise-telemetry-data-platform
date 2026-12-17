@@ -1,0 +1,40 @@
+# Node.js
+node_modules/
+dist/
+.next/
+coverage/
+
+# Python
+__pycache__/
+.venv/
+venv/
+*.pyc
+.pytest_cache/
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Security
+*.pem
+*.key
+.aws/
+certificates/
+secrets/
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+
+# Logs
+*.log
+logs/
+
+# OS
+.DS_Store
+Thumbs.db
+
+_aux_dev
