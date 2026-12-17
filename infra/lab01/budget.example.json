@@ -1,0 +1,78 @@
+{
+  "AccountId": "123456789012",
+  "Budget": {
+    "BudgetName": "etdp-lab-budget",
+    "BudgetType": "COST",
+    "BudgetLimit": {
+      "Amount": "5",
+      "Unit": "USD"
+    },
+    "TimeUnit": "MONTHLY",
+    "TimePeriod": {
+      "Start": "2026-12-01T00:00:00Z",
+      "End": "2027-01-01T00:00:00Z"
+    }
+  },
+  "NotificationsWithSubscribers": [
+    {
+      "Notification": {
+        "NotificationType": "ACTUAL",
+        "ComparisonOperator": "GREATER_THAN",
+        "Threshold": 50,
+        "ThresholdType": "PERCENTAGE"
+      },
+      "Subscribers": [
+        {
+          "SubscriptionType": "EMAIL",
+          "Address": "lab@example.invalid"
+        }
+      ]
+    },
+    {
+      "Notification": {
+        "NotificationType": "ACTUAL",
+        "ComparisonOperator": "GREATER_THAN",
+        "Threshold": 80,
+        "ThresholdType": "PERCENTAGE"
+      },
+      "Subscribers": [
+        {
+          "SubscriptionType": "EMAIL",
+          "Address": "lab@example.invalid"
+        }
+      ]
+    },
+    {
+      "Notification": {
+        "NotificationType": "ACTUAL",
+        "ComparisonOperator": "GREATER_THAN",
+        "Threshold": 100,
+        "ThresholdType": "PERCENTAGE"
+      },
+      "Subscribers": [
+        {
+          "SubscriptionType": "EMAIL",
+          "Address": "lab@example.invalid"
+        }
+      ]
+    }
+  ],
+  "ResourceTags": [
+    {
+      "Key": "Project",
+      "Value": "enterprise-telemetry-data-platform"
+    },
+    {
+      "Key": "Environment",
+      "Value": "lab"
+    },
+    {
+      "Key": "Owner",
+      "Value": "etdp-lab"
+    },
+    {
+      "Key": "ExpiresAt",
+      "Value": "2027-01-01T00:00:00Z"
+    }
+  ]
+}

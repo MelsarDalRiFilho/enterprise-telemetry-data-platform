@@ -1,0 +1,12 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [{
+    "Effect": "Allow",
+    "Principal": {"Service": "iot.amazonaws.com"},
+    "Action": "sts:AssumeRole",
+    "Condition": {
+      "StringEquals": {"aws:SourceAccount": "123456789012"},
+      "ArnEquals": {"aws:SourceArn": "arn:aws:iot:us-east-2:123456789012:rule/etdp_lab_telemetry"}
+    }
+  }]
+}

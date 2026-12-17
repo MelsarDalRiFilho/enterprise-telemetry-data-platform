@@ -3,6 +3,11 @@ from pathlib import Path
 from datetime import datetime
 from decimal import Decimal
 F=Path(__file__).resolve().parents[1]/'fixtures'
+
+def parse_utc(value):
+    # Python 3.10 needs the explicit UTC offset for RFC 3339 timestamps.
+    return datetime.fromisoformat(value.replace('Z', '+00:00'))
+
 class FixtureTest(unittest.TestCase):
     def test_counts(self):
         raw=[json.loads(line) for line in (F/'telemetry.jsonl').read_text().splitlines()]
@@ -16,7 +21,7 @@ class FixtureTest(unittest.TestCase):
                 invalid+=1; continue
             if k in seen: dup+=1; continue
             seen.add(k)
-            if (datetime.fromisoformat(r['ingestion_time'])-datetime.fromisoformat(p['event_time'])).total_seconds()>120: late+=1
+            if (parse_utc(r['ingestion_time'])-parse_utc(p['event_time'])).total_seconds()>120: late+=1
         self.assertEqual((len(raw),len(seen),dup,invalid,mismatch,late),(ex['raw_records'],ex['valid_unique'],ex['duplicates'],ex['quarantine_invalid'],ex['quarantine_identity'],ex['late_valid_unique']))
     def test_corporate(self):
         with (F/'assets.csv').open() as f: assets=list(csv.DictReader(f))
