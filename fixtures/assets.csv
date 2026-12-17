@@ -1,0 +1,5 @@
+tenant_id,asset_id,device_id,model,customer_id,valid_from,valid_to
+tenant-a,asset-01,device-01,M1,tenant-a-customer,2025-12-02T00:00:00Z,
+tenant-a,asset-02,device-02,M1,tenant-a-customer,2025-12-02T00:00:00Z,
+tenant-b,asset-01,device-01,M1,tenant-b-customer,2025-12-02T00:00:00Z,
+tenant-b,asset-02,device-02,M1,tenant-b-customer,2025-12-02T00:00:00Z,

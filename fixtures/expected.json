@@ -1,0 +1,11 @@
+{
+  "raw_records": 243,
+  "valid_unique": 240,
+  "duplicates": 1,
+  "quarantine_invalid": 1,
+  "quarantine_identity": 1,
+  "late_valid_unique": 4,
+  "tenants": 2,
+  "assets": 4,
+  "maintenance_total_brl": "500.00"
+}

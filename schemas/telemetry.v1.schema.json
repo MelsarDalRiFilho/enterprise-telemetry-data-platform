@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:etdp:telemetry:v1",
+  "type": "object",
+  "properties": {
+    "tenant_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "device_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "asset_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "event_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "boot_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "schema_version": {
+      "const": "1.0"
+    },
+    "event_type": {
+      "const": "telemetry"
+    },
+    "event_time": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "sequence_number": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "location": {
+      "type": "object",
+      "properties": {
+        "latitude": {
+          "type": "number",
+          "minimum": -90,
+          "maximum": 90
+        },
+        "longitude": {
+          "type": "number",
+          "minimum": -180,
+          "maximum": 180
+        }
+      },
+      "required": [
+        "latitude",
+        "longitude"
+      ],
+      "additionalProperties": false
+    },
+    "measurements": {
+      "type": "object",
+      "properties": {
+        "speed_kmh": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 160
+        },
+        "engine_rpm": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 6000
+        },
+        "temperature_c": {
+          "type": "number",
+          "minimum": -40,
+          "maximum": 160
+        },
+        "battery_voltage": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 40
+        },
+        "odometer_km": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "speed_kmh",
+        "engine_rpm",
+        "temperature_c",
+        "battery_voltage",
+        "odometer_km"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "tenant_id",
+    "device_id",
+    "asset_id",
+    "event_id",
+    "boot_id",
+    "schema_version",
+    "event_type",
+    "event_time",
+    "sequence_number",
+    "location",
+    "measurements"
+  ],
+  "additionalProperties": false
+}
